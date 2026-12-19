@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta name="robots" content="noindex,follow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'">
+<title>Chronicles Labs 01 · A cobrança sem resposta</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#183b33;font:17px/1.5 system-ui,sans-serif}main{width:min(920px,92%);margin:auto;padding:24px 0 36px}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header,footer{font:13px monospace;letter-spacing:.04em}header{border-bottom:1px solid #c3cec5;padding-bottom:16px}header b{font: bold 22px Georgia}header b i{color:#19775f}h1,h2{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.035em;line-height:1.06}h1{font-size:clamp(34px,5vw,54px);margin:26px 0 12px}h2{font-size:28px;margin:20px 0 12px}p{margin:8px 0 16px;max-width:75ch}section{background:white;padding:clamp(14px,3vw,28px);border:1px solid #d5dfd7;border-radius:18px;box-shadow:0 6px 22px #193c3106}.tag,code,.key{font: bold 13px/1.5 monospace;letter-spacing:.04em}.pill{background:#ffedbb;color:#77500a;padding:5px 11px;border-radius:20px;font:bold 13px monospace}.diagram{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin:20px 0}.actor{background:#e9f2ec;width:110px;border-radius:14px;text-align:center;padding:14px 0;font-size:14px;font-weight:bold}.actor svg{display:block;margin:0 auto 6px;stroke:#126650;stroke-width:1.7;fill:none;width:38px;height:38px;stroke-linejoin:round;stroke-linecap:round}.flow{text-align:center;font:14px monospace}.flow div{position:relative;padding:7px 0;border-bottom:2px solid #287661}.flow div:after{content:'';position:absolute;right:0;bottom:-5px;border:solid #287661;border-width:2px 2px 0 0;width:7px;height:7px;transform:rotate(45deg)}.flow .lost{border-bottom:dashed 2px #bd4b33;color:#a23d28;padding-top:16px}.flow .lost:after{content:'×';left:-4px;bottom:-9px;border:0;transform:none;font:bold 20px/16px monospace;height:16px;width:14px;background:white}.paychoices{display:grid;grid-template-columns:1fr 1fr;gap:10px}button{font:600 16px/1.35 system-ui;color:#164d40;background:white;text-align:left;border:1px solid #8caa9d;border-radius:12px;padding:14px;cursor:pointer}button small{display:block;font-weight:400;margin-top:5px}button:hover{background:#edf6ef}button[aria-pressed=true]{background:#155948;color:white}button:focus-visible,summary:focus-visible{outline:3px solid #cb8d1a;outline-offset:3px}#result{border-top:1px solid #d1ddd7;margin-top:20px;padding-top:18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.card{border-radius:12px;background:#e7f3ea;padding:15px}.bad{background:#fbe6df;color:#852d18}.card strong{font:32px Georgia;display:block;margin:5px 0}.card p,details,footer{font-size:14px}.card p{margin:5px 0}.ledger{border-top:1px solid #17372d30;padding-top:9px;margin:10px 0;font:14px/1.8 monospace}.note{border-left:3px solid #28725b;margin-top:16px;padding-left:14px}.reset{padding:6px 10px;font-size:14px}details{margin:20px 0}summary{cursor:pointer;font-weight:bold}footer{color:#526b61;border-top:1px solid #c3cec5;padding-top:16px} 
+@media(max-width:620px){body{font-size:16px}.actor{width:62px;font-size:12px;padding:12px 0}.actor svg{width:28px;height:28px}.diagram{gap:8px}.flow{font-size:11px}.grid,.paychoices{grid-template-columns:1fr}.actions button{padding:12px}header span{font-size:11px}.card strong{font-size:27px}}
+</style><meta name="description" content="O banco não respondeu. Decida como repetir uma cobrança de R$ 80 e confira o extrato."><link rel="stylesheet" href="../../assets/style.css"><link rel="icon" href="../../assets/symbol.svg"></head><body class="inlab pay"><div class="sitehead"><div class="wrap"><a class="logomark" href="../../index.html"><img src="../../assets/symbol.svg" alt=""><div>Chronicles <span>Labs</span></div></a><nav class="links" aria-label="Navegação principal"><a href="../../index.html#experimentos">Experimentos</a><a href="../../sobre/index.html">Sobre</a><a class="outline" target="_blank" rel="noopener" href="https://chroniclesofapragmaticprogrammer.substack.com">Newsletter ↗</a></nav></div></div><main>
+<header id="siteheader"><b>Chronicles <i>Labs</i></b><span>01 &nbsp; / &nbsp; SISTEMAS DISTRIBUÍDOS</span></header>
+<h1>O banco não respondeu.<br>Você cobraria de novo?</h1>
+<p>Uma loja enviou uma cobrança de <b>R$ 80</b>. Cinco segundos depois, o tempo de espera acabou. O cliente pergunta se já pagou. O que você sabe até aqui?</p>
+<section>
+<div class="row"><span class="tag">PEDIDO 042</span><span class="pill">5 s · Tempo esgotado</span></div>
+<div class="diagram">
+<div class="actor"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13v15h24V13M2 12l4-8h20l4 8M2 12q0 7 7 2 3 5 7 0 4 5 7 0 7 5 7-2M12 28V19h8v9"/></svg>Loja</div>
+<div class="flow"><div>R$ 80 · Chave A</div><div class="lost">Sem confirmação</div></div>
+<div class="actor"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 11L16 3l14 8H2zm3 14h22M3 29h26M7 14v8m6-8v8m6-8v8m6-8v8"/></svg>Banco</div></div>
+<p>A loja usa uma chave para identificar cada cobrança. O banco guarda o resultado de cada chave. Uma nova tentativa vai chegar e receber resposta.</p>
+<h2>Escolha como repetir o pedido</h2>
+<div class="paychoices"><button id="newKey" aria-pressed="false">Gerar uma chave nova<small>Enviar R$ 80 com a chave B</small></button><button id="sameKey" aria-pressed="false">Reutilizar a chave original<small>Enviar R$ 80 com a chave A</small></button></div>
+<div id="result" aria-live="polite" hidden></div>
+</section>
+<details><summary>Como o banco evita a duplicidade neste modelo?</summary>
+<p>O banco registra a chave no contexto da loja, junto dos dados da operação e do resultado. Neste exemplo, o registro e o débito são confirmados juntos. Se o mesmo pedido voltar com a mesma chave e os mesmos dados, o banco devolve o resultado anterior. Isso é <b>idempotência</b>.</p>
+<p>Na prática, a API precisa garantir esse comportamento. É preciso tratar tentativas simultâneas, chaves expiradas, dados divergentes e operações ainda em andamento. Se o serviço externo não oferecer essa garantia, consulte o estado da operação e concilie os registros antes de decidir sobre outra tentativa.</p>
+<p>O exercício considera dois desfechos já encerrados da primeira tentativa. A simulação omite a hipótese de ela ainda estar em processamento.</p></details>
+<footer><span>Chronicles of a Pragmatic Programmer</span><span>Simulação local · Valores fictícios</span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function simulate(firstArrived,reuse){
+ const ledger=new Map();
+ function charge(key){
+  if(ledger.has(key))return false;
+  ledger.set(key,80);return true;
+ }
+ if(firstArrived)charge('A');
+ const created=charge(reuse?'A':'B');
+ return {entries:[...ledger.keys()],created,total:[...ledger.values()].reduce((s,v)=>s+v,0)};
+}
+function card(arrived,reuse){
+ const x=simulate(arrived,reuse);
+ return '<article class="card '+(x.total>80?'bad':'')+'"><div class="tag">'+(arrived?'02 / RESPOSTA PERDIDA':'01 / PEDIDO PERDIDO')+'</div><p>'+(arrived?'O banco cobrou. A confirmação se perdeu na volta.':'A primeira tentativa nunca chegou ao banco.')+'</p><div class="ledger">'+x.entries.map(k=>'Chave '+k+' &nbsp; − R$ 80').join('<br>')+'</div><strong>R$ '+x.total+'</strong><b>'+(x.total>80?'Cobrança em dobro':'Uma cobrança')+'</b><p>'+(x.created?(arrived?'A chave B iniciou outra cobrança.':'Só a segunda tentativa gerou um débito.'):'O banco reconheceu A e devolveu o recibo anterior.')+'</p></article>';
+}
+function reveal(reuse){
+ $('newKey').setAttribute('aria-pressed',String(!reuse));$('sameKey').setAttribute('aria-pressed',String(reuse));
+ const box=$('result');box.hidden=false;
+ box.innerHTML='<div class="row"><b>O mesmo erro na tela, dois desfechos possíveis</b><button class="reset" id="reset">Recomeçar</button></div><div class="grid">'+card(false,reuse)+card(true,reuse)+'</div><p class="note">'+(reuse?'<b>Uma venda, um débito.</b> Com a garantia de idempotência do banco, repetir a chave A preservou o resultado nos dois casos.':'<b>O perigo está na segunda história.</b> A loja perdeu a resposta, mas o banco já tinha cobrado. Para ele, a chave B identifica uma nova operação.')+'</p><small>Escolha a outra opção acima para comparar. Cada escolha reinicia a simulação.</small>';
+ $('reset').onclick=()=>{box.hidden=true;box.innerHTML='';for(const id of ['sameKey','newKey'])$(id).setAttribute('aria-pressed','false');$('newKey').focus()};
+}
+$('newKey').onclick=()=>reveal(false);$('sameKey').onclick=()=>reveal(true);
+</script><div class="morelabs"><a href="https://chroniclesofapragmaticprogrammer.substack.com/p/idempotencia-o-que-e-porque-precisamos" target="_blank" rel="noopener">Ler sobre idempotência ↗</a><a href="../jantar/index.html">Próximo desafio · Quem deve buscar a pizza? →</a></div><div class="sitefoot"><div class="wrap"><a href="../../sobre/index.html">Chronicles Labs · Rafael Miguel</a><a href="https://chroniclesofapragmaticprogrammer.substack.com" target="_blank" rel="noopener">Chronicles of a Pragmatic Programmer ↗</a></div></div></body></html>
